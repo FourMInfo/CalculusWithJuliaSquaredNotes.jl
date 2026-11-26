@@ -291,7 +291,7 @@ The table in the manual on [operator precedence and associativity](https://docs.
 ((x-5) < -7) || ((x-5) > 7)
 ```
 
-(This is different than the precedence of the bitwise boolean operators, which have `&` with "Multiplication" and `|` with "Addition", so `x-5 < 7 | x - 5 > 7` would need parentheses.)
+(This is different than the precedence of the bitwise boolean operators, which have `&` with "Multiplication" and `|` with "Addition", so `x-5 < -7 | x - 5 > 7` would need parentheses.)
 
 
 A thorough understanding of the precedence rules can help eliminate unnecessary parentheses, but in most cases it is easier just to put them in.
@@ -550,7 +550,7 @@ radioq(choices, answ)
 ###### Question
 
 
-For floating point numbers there are two special values `Inf` and `NaN`. For which of these is the answer always `false`:
+For floating point numbers there are two special values `Inf` and `NaN`. For which of these are both comparisons always `false`:
 
 
 ```{julia}

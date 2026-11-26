@@ -477,7 +477,7 @@ nt[:x1]
 
 (Indexing is described a bit later, but it is a way to pull elements out of a collection.)
 
-Named tuples are employed to pass parameters to functions. To find the slope, we could do:
+Named tuples are also used to bundle parameters for a function, which then reads them by name. To find the slope from these values, we could do:
 
 ```{julia}
 (nt.y1 - nt.y0) / (nt.x1 - nt.x0)
@@ -491,7 +491,7 @@ However, more commonly used is destructuring, where named variables are extracte
 x1 - x0
 ```
 
-(This works for named tuples and other iterable containers in `Julia`. It also works the other way, if `x0` and `x1` are defined then `(;x0, x1)` creates a named tuple with those values.)
+(This works for named tuples and other values with named fields in `Julia`. It also works the other way, if `x0` and `x1` are defined then `(;x0, x1)` creates a named tuple with those values.)
 
 :::
 
@@ -522,7 +522,7 @@ d["two"]
 
 Named tuples are associative arrays where the keys are restricted to symbols. There are other types of associative arrays, specialized cases of the `AbstractDict` type with performance benefits for specific use cases. In these notes, dictionaries appear as output in some function calls.
 
-Unlike vectors and tuples, dictionaries are not currently supported by broadcasting. (To be described in the next section.) This causes no loss in usefulness, as the values can easily be iterated over, but the convenience of the dot notation is lost.
+Unlike vectors and plain tuples, associative arrays (dictionaries and named tuples) are not currently supported by broadcasting. (To be described in the next section.) This causes no loss in usefulness, as the values can easily be iterated over, but the convenience of the dot notation is lost.
 
 
 ## The container interface in Julia
@@ -763,7 +763,7 @@ The style generally employed herein is to use plural variable names for a collec
 
 #### Broadcasting a function call
 
-If we have a vector, `xs`, and a function, `f`, to apply to each value, there is a simple means to achieve this task that is shorter than a `for` loop or the comprehension `[f(x) for x in s]`. By adding a "dot" between the function name and the parenthesis that enclose the arguments, instructs `Julia` to "broadcast" the function call. The details allow for more much flexibility, but, for this purpose, broadcasting will take each value in `xs` and apply `f` to it, returning a vector of the same size as `xs`. When more than one argument is involved, broadcasting will try to pad out different sized objects to the same shape. Broadcasting can also *fuse* combined function calls.
+If we have a vector, `xs`, and a function, `f`, to apply to each value, there is a simple means to achieve this task that is shorter than a `for` loop or the comprehension `[f(x) for x in xs]`. Adding a "dot" between the function name and the parenthesis that encloses the arguments instructs `Julia` to "broadcast" the function call. The details allow for much more flexibility, but, for this purpose, broadcasting will take each value in `xs` and apply `f` to it, returning a vector of the same size as `xs`. When more than one argument is involved, broadcasting will try to pad out different sized objects to the same shape. Broadcasting can also *fuse* combined function calls.
 
 
 For example, the following will find,  using `sqrt`, the square root of each value in a vector:
@@ -839,7 +839,7 @@ map(sin, xs)
 
 The `map` function can be used with one or more iterators.
 
-The `map` function can also be used in combination with `reduce`, a reduction. Reductions take a container with one or more dimensions and reduces the number of dimensions. A example might be:
+The `map` function can also be used in combination with `reduce`, a reduction. Reductions take a container with one or more dimensions and reduces the number of dimensions. An example might be:
 
 ```{julia}
 sum(map(sin, xs))
@@ -859,7 +859,7 @@ There are other specialized reduction functions that reverse the order of the ma
 sum(xs), prod(xs)
 ```
 
-These are reductions, which which fall back to a `mapreduce` call. They require a starting value (`init`) of `0` and `1` (which in this case can be determined from `xs`). The `sum` and `prod` function also allow as a first argument an initial function to map over the collection:
+These are reductions, which fall back to a `mapreduce` call. They require a starting value (`init`) of `0` and `1` (which in this case can be determined from `xs`). The `sum` and `prod` function also allow as a first argument an initial function to map over the collection:
 
 ```{julia}
 sum(sin, xs)
@@ -924,7 +924,7 @@ The latter using *splatting* to iterate over each value in `xs` and pass it to `
 
 A few reductions work with *predicate* functions---those that return `true` or `false`. Let's use `iseven` as an example, which tests if a number is even.
 
-We can check if *all* the elements of a container are even or if *any* of the elements of a container are even with `all` and `even`:
+We can check if *all* the elements of a container are even or if *any* of the elements of a container are even with `all` and `any`:
 
 ```{julia}
 xs = [1, 1, 2, 3, 5]

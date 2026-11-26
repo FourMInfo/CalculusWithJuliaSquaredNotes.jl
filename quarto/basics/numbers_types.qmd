@@ -122,10 +122,7 @@ This is because for real-valued inputs `Julia` expects to return a real-valued o
 sqrt(-1.0 + 0im)
 ```
 
-  * At one point, `Julia` had an issue with a third type of power:
-
-
-integer bases and negative integer exponents. For example `2^(-1)`. This is now special cased, though only for numeric literals. If `z=-1`, `2^z` will throw a `DomainError`.  Historically, the desire to keep a predictable type for the output (integer) led to defining this case as a domain error, but its usefulness led to special casing.
+  * At one point, `Julia` had an issue with a third type of power: integer bases and negative integer exponents. For example `2^(-1)`. This is now special cased, though only for numeric literals. If `z=-1`, `2^z` will throw a `DomainError`.  Historically, the desire to keep a predictable type for the output (integer) led to defining this case as a domain error, but its usefulness led to special casing.
 
 
 ## Additional details.

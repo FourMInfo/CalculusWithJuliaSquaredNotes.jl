@@ -137,7 +137,7 @@ It seems to work as expected. But looking just at the algorithm it isn't quite s
 Floating point roundoff leads to the last value *exceeding* `0.6`, so should it be included? Well, here it is pretty clear it *should* be, but better to have something programmed that hits both `a` and `b` and adjusts `h` accordingly. Something which isn't subject to the vagaries of `(3/5 - 1/5)/2` not being `0.2`.
 
 
-Enter the base function `range` which solves this seemingly simple - but not really - task. It can use `a`, `b`, and `n`. Like the range operation, this function returns a generator which can be collected to realize the values.
+Enter the base function `range` which solves this seemingly simple - but not really - task. It can use `a`, `b`, and `n`. Like the colon operator, this function returns a range, which can be collected to realize the values.
 
 
 The number of points is specified as a third argument (though keyword arguments can be given):

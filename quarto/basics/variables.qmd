@@ -300,7 +300,7 @@ These notes often use Unicode alternatives for some variable. Originally this wa
 ##### Example
 
 
-As mentioned the value of $e$ is bound to the Unicode value `\euler[tab]` and not the letter `e`, so Unicode entry is required to access this constant. This isn't quite true. The `MathConstants` module defines `e`, as well as a few other values accessed via Unicode. When the `CalculusWithJulia` package is loaded, as will often be done in these notes, a value of `exp(1)` is assigned to `e`.
+As mentioned the value of $e$ is bound to the Unicode value `\euler[tab]` and not the letter `e`, so Unicode entry is required to access this constant. This isn't quite true. The `MathConstants` module defines `e`, as well as a few other values accessed via Unicode. When the `CalculusWithJuliaSquared` package is loaded, as will often be done in these notes, a value of `exp(1)` is assigned to `e`.
 
 
 ## Tuple assignment
