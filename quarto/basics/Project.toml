@@ -17,3 +17,4 @@ CalculusWithJuliaSquared = {rev = "cwjs-0.17.1", url = "https://github.com/FourM
 
 [compat]
 CalculusWithJuliaSquared = "0.17.0"
+Plots = "1.41.10"
