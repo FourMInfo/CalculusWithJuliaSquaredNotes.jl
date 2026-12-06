@@ -168,13 +168,15 @@ format:
     number-depth: 3
     toc-depth: 3
     link-external-newwindow: true
-    # Keep GR figures at the resolution the published freezes were made with. Quarto's HTML
-    # default is `fig-format: retina`, and QuartoNotebookRunner 0.18.5 (with Quarto 1.11.9) now
-    # turns retina into png at twice `fig-dpi`, so figures came out at twice the pixels
-    # (measured 2026-11-26 on basics/vectors: 768x576 -> 1536x1152, freeze 360 KB -> 734 KB).
-    # Whether the book moves to sharper figures is decided once, at the whole-book re-render.
-    fig-format: png
+    # Sharper GR figures (decided 2026-12-06 at the CWJS 0.17.1 re-render). With Quarto 1.11.9,
+    # QuartoNotebookRunner 0.18.5 turns `retina` into a png at twice `fig-dpi` (192 dpi here),
+    # but gives the <img> no width, so the browser would show it at twice the size and overflow
+    # the text column. styles.css caps output images at the column width, which also stops
+    # figures overflowing on narrow screens. Measured in headless Edge on precalc/plotting:
+    # 1290 px image -> 728 px in the 749 px column at a 1400 px window, 420 px on a phone.
+    fig-format: retina
     fig-dpi: 96
+    css: styles.css
     # Make Plotly define its global. Plots.jl's `plotly()` backend emits figures as
     # `Plotly.newPlot(...)` calls needing the *global* `Plotly`, but references the library
     # only inline in the body — by which point Quarto has injected requirejs, so plotly
