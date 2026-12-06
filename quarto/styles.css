@@ -1,0 +1,8 @@
+/* Cap figures produced by code cells at the width of the text column.
+   Retina figures (see `fig-format` in _quarto.yml) are drawn at twice the pixels and carry no
+   width attribute, so without this they display at twice the size and overflow the column.
+   Also keeps 96-dpi-sized figures inside the column on narrow screens. */
+.cell-output-display img {
+  max-width: 100%;
+  height: auto;
+}
