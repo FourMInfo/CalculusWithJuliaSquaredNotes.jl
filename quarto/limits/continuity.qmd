@@ -268,7 +268,8 @@ arithmetic encloses it exactly. Compare $1/x^2$, which is not a jump but a pole:
 symlim(1/x^2, x, 0)
 ```
 
-`:divergent_numeric` — the values grow without bound, on both sides in the same direction.
+The route is `:gruntz`: the engine finds both one-sided limits, and they are the same infinity.
+The values grow without bound, on both sides in the same direction.
 The `floor` function is the interesting one, because it is continuous from one side only:
 
 ```{julia}
@@ -282,9 +283,9 @@ continuous. The route difference *is* the one-sidedness.
 
 So the reader has a procedure for any function they meet, not just these: take `symlim`;
 `:substitution` means continuous there; `:sides_disagree` means a jump (ask each side to
-see the two values); `:divergent_numeric` means an infinite discontinuity; any other route
-that returns a value means the limit exists but the function is not defined there. Ask for
-`side = :left` or `:right` to test one-sided continuity.
+see the two values); a value of `Inf` or `-Inf` means an infinite discontinuity, whatever the
+route; a finite value by any other route means the limit exists but the function is not
+defined there. Ask for `side = :left` or `:right` to test one-sided continuity.
 
 
 ##### Example
